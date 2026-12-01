@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Insurance Market Opportunities – South Florida Insurance Market Analysis</title>
+<title>Overview – South Florida Insurance Market Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,7 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -100,12 +101,24 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./explore.html"> 
-<span class="menu-text">Explore South Florida</span></a>
+    <a class="nav-link active" href="./story.html" aria-current="page"> 
+<span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./story.html" aria-current="page"> 
-<span class="menu-text">Insurance Market Opportunities</span></a>
+    <a class="nav-link" href="./geography.html"> 
+<span class="menu-text">Geographic Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./demographics.html"> 
+<span class="menu-text">Demographic Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explore.html"> 
+<span class="menu-text">Interactive Explorer</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -123,8 +136,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#what-stands-out-in-the-income-data" id="toc-what-stands-out-in-the-income-data" class="nav-link active" data-scroll-target="#what-stands-out-in-the-income-data">What stands out in the income data?</a></li>
-  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data sources</a></li>
+  <li><a href="#research-question-how-different-are-county-income-distributions" id="toc-research-question-how-different-are-county-income-distributions" class="nav-link active" data-scroll-target="#research-question-how-different-are-county-income-distributions">Research question: how different are county income distributions?</a></li>
+  <li><a href="#reading-the-estimates" id="toc-reading-the-estimates" class="nav-link" data-scroll-target="#reading-the-estimates">Reading the estimates</a></li>
   </ul>
 </nav>
     </div>
@@ -133,7 +146,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Insurance Market Opportunities</h1>
+<h1 class="title">Overview</h1>
+<p class="subtitle lead">What the county-level summaries show, and what they leave out</p>
 </div>
 
 
@@ -150,9 +164,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="what-stands-out-in-the-income-data" class="level2">
-<h2 class="anchored" data-anchor-id="what-stands-out-in-the-income-data">What stands out in the income data?</h2>
-<p>In these block-group estimates, Palm Beach has the highest median household income ($86,983.50), followed by Broward ($80,713) and Miami-Dade ($76,380.50). The distributions overlap, and each county has block groups spanning a wide income range; county averages alone would hide that local variation.</p>
+<section id="research-question-how-different-are-county-income-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-how-different-are-county-income-distributions">Research question: how different are county income distributions?</h2>
+<p>The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.</p>
+<p>The median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.</p>
+<p>The middle half of block-group incomes also overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -162,12 +178,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>The chart gives each block group equal weight, so it describes neighborhoods rather than the distribution of individual residents. Median age, population, household counts, renter-occupied units, and home values add useful context: for example, income and housing values may help frame affordability questions, while age and household patterns may suggest different life-stage needs to investigate.</p>
-<p>These are clues for further research, <strong>not evidence of insurance purchasing behavior</strong>. Census demographics cannot show who has insurance, what coverage people prefer, or whether anyone will buy a policy; actual demand also depends on prices, risk, eligibility, preferences, and existing coverage.</p>
+<p>The source is a pooled <strong>2020–2024 ACS five-year estimate</strong>, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The <a href="./geography.html">Geographic Analysis</a> adds neighborhood location, and the <a href="./demographics.html">Demographic Analysis</a> compares age and renter-occupied housing with income.</p>
+<p>Income, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do <strong>not</strong> show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage.</p>
 </section>
-<section id="data-sources" class="level2">
-<h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
-<p>This analysis uses Miami-Dade, Broward, and Palm Beach County block groups from the <a href="https://api.census.gov/data/2024/acs/acs5.html">2024 ACS 5-year API</a>. The <a href="https://www.census.gov/programs-surveys/acs/data.html">Census Bureau ACS data page</a> describes the survey and its estimates. Block groups missing median income or median age were excluded; auxiliary estimates may still be missing.</p>
+<section id="reading-the-estimates" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-estimates">Reading the estimates</h2>
+<p>Each block group has a survey estimate and its own uncertainty. The downloaded file contains the estimates but not their margins of error, so small differences should be treated cautiously. The dataset includes 3,589 block groups after excluding rows without median income or median age; 344 of those rows do not have a median home-value estimate.</p>
 
 
 </section>
@@ -246,7 +262,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/mintylettuce\.github\.io\/south-florida-insurance\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -577,14 +593,14 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>U.S. Census Bureau, 2020–2024 ACS 5-year estimates.</p>
+</div>   
     <div class="nav-footer-center">
-<p>Source: U.S. Census Bureau, 2020–2024 ACS 5-year estimates.</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Ethan Brattli · New College of Florida</p>
+</div>
   </div>
 </footer>
 
