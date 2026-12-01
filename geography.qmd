@@ -1,0 +1,124 @@
+---
+title: "Geographic Analysis"
+subtitle: "Where do community estimates differ within South Florida?"
+---
+
+This map compares estimates at the Census block-group scale. Select a measure in the layer control, then hover or click an area for its name and estimate. The map shows neighborhood-level patterns rather than boundaries of insurance markets or individual risk.
+
+```{r}
+#| label: load-map-data
+#| include: false
+
+library(tidyverse)
+library(sf)
+library(leaflet)
+
+acs_data <- read_csv(
+  "data/south-florida-block-groups.csv",
+  show_col_types = FALSE
+) |>
+  mutate(geoid = stringr::str_pad(as.character(geoid), width = 12, pad = "0"))
+
+# Join the bundled 2024 Census boundaries to the ACS estimates by GEOID.
+map_data <- st_read("data/south-florida-block-groups.geojson", quiet = TRUE) |>
+  left_join(acs_data, by = c("GEOID" = "geoid")) |>
+  filter(!is.na(median_household_income))
+
+income_palette <- colorNumeric(
+  palette = c("#f0c45b", "#d36b4c", "#176c66"),
+  domain = map_data$median_household_income
+)
+age_palette <- colorNumeric(
+  palette = c("#e8c987", "#bf7653", "#67485f"),
+  domain = map_data$median_age
+)
+home_palette <- colorNumeric(
+  palette = c("#d8e1c9", "#6e9c79", "#185a5a"),
+  domain = map_data$median_home_value,
+  na.color = "#c7ceca"
+)
+```
+
+## Compare neighborhood estimates
+
+The map uses income, median age, and median home value as separate layers. Gray areas have no home-value estimate. Census block groups are small statistical areas, so their outlines are useful for comparing places but are not property-level boundaries.
+
+```{r}
+#| label: south-florida-block-group-map
+#| fig-height: 8
+
+leaflet(
+  data = map_data,
+  options = leafletOptions(preferCanvas = TRUE)
+) |>
+  addProviderTiles(providers$CartoDB.PositronNoLabels) |>
+  addPolygons(
+    group = "Median household income",
+    fillColor = ~income_palette(median_household_income),
+    fillOpacity = 0.78,
+    color = "#ffffff",
+    weight = 0.45,
+    label = ~paste0(block_group, " | ", county, " County | Income: ", scales::dollar(median_household_income)),
+    popup = ~paste0(
+      "<strong>", block_group, "</strong><br>", county, " County<br>",
+      "Median household income: ", scales::dollar(median_household_income)
+    ),
+    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+  ) |>
+  addPolygons(
+    group = "Median age",
+    fillColor = ~age_palette(median_age),
+    fillOpacity = 0.78,
+    color = "#ffffff",
+    weight = 0.45,
+    label = ~paste0(block_group, " | ", county, " County | Median age: ", round(median_age, 1), " years"),
+    popup = ~paste0(
+      "<strong>", block_group, "</strong><br>", county, " County<br>",
+      "Median age: ", round(median_age, 1), " years"
+    ),
+    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+  ) |>
+  addPolygons(
+    group = "Median home value",
+    fillColor = ~home_palette(median_home_value),
+    fillOpacity = 0.78,
+    color = "#ffffff",
+    weight = 0.45,
+    label = ~paste0(block_group, " | ", county, " County | Home value: ", scales::dollar(median_home_value)),
+    popup = ~paste0(
+      "<strong>", block_group, "</strong><br>", county, " County<br>",
+      "Median home value: ", ifelse(is.na(median_home_value), "Not available", scales::dollar(median_home_value))
+    ),
+    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+  ) |>
+  addLayersControl(
+    baseGroups = c("Median household income", "Median age", "Median home value"),
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  hideGroup(c("Median age", "Median home value")) |>
+  addLegend(
+    position = "bottomright",
+    pal = income_palette,
+    values = ~median_household_income,
+    title = "Median income (USD)",
+    group = "Median household income",
+    labFormat = labelFormat(prefix = "$", big.mark = ",")
+  ) |>
+  addLegend(
+    position = "bottomright",
+    pal = age_palette,
+    values = ~median_age,
+    title = "Median age (years)",
+    group = "Median age"
+  ) |>
+  addLegend(
+    position = "bottomright",
+    pal = home_palette,
+    values = ~median_home_value,
+    title = "Median home value",
+    group = "Median home value",
+    labFormat = labelFormat(prefix = "$", big.mark = ",")
+  )
+```
+
+The GeoJSON boundaries are generalized 2024 Census TIGER/Line block groups joined locally to the ACS data by GEOID. The map tiles come from CartoDB Positron; the estimates and boundary shapes are bundled with the site, so the interactive map does not require an R server or Census API key at viewing time.

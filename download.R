@@ -50,7 +50,25 @@ block_groups <- block_groups |>
 dir.create("data", showWarnings = FALSE)
 write_csv(block_groups, "data/south-florida-block-groups.csv")
 
+# Bundle generalized Census boundaries so the published map needs no server.
+boundaries <- tigris::block_groups(
+  state = "FL",
+  county = c("Miami-Dade", "Broward", "Palm Beach"),
+  year = 2024,
+  cb = TRUE,
+  class = "sf"
+) |>
+  sf::st_transform(crs = 4326)
+
+sf::st_write(
+  boundaries,
+  "data/south-florida-block-groups.geojson",
+  delete_dsn = TRUE,
+  quiet = TRUE
+)
+
 message("Saved ", nrow(block_groups), " block groups to data/south-florida-block-groups.csv.")
+message("Saved generalized 2024 Census boundaries for the interactive map.")
 message(
   "Removed ", rows_before_filter - nrow(block_groups),
   " block groups missing median income or median age."

@@ -1,27 +1,40 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
 
 website:
   title: "South Florida Insurance Market Analysis"
+  site-url: "https://mintylettuce.github.io/south-florida-insurance/"
+  repo-url: "https://github.com/mintylettuce/south-florida-insurance"
   navbar:
     collapse-below: lg
     left:
       - href: index.qmd
         text: Home
-      - href: explore.qmd
-        text: Explore South Florida
       - href: story.qmd
-        text: Insurance Market Opportunities
+        text: Overview
+      - href: geography.qmd
+        text: Geographic Analysis
+      - href: demographics.qmd
+        text: Demographic Analysis
+      - href: explore.qmd
+        text: Interactive Explorer
+      - href: about.qmd
+        text: About
   page-footer:
-    center: "Source: U.S. Census Bureau, 2020–2024 ACS 5-year estimates."
+    left: "U.S. Census Bureau, 2020–2024 ACS 5-year estimates."
+    right: "Ethan Brattli · New College of Florida"
 
 format:
   html:
     theme: cosmo
+    css: styles.css
     toc: true
     toc-depth: 2
     smooth-scroll: true
+    page-layout: article
 
 execute:
   echo: false

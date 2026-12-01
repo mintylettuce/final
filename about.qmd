@@ -1,0 +1,15 @@
+---
+title: "About"
+---
+
+## About Me
+
+My name is Ethan Brattli, and I am a student at New College of Florida with academic interests in finance, business, economics, and data analytics. I am interested in using data to understand market trends, identify business opportunities, and make informed financial decisions. This project uses public demographic data to examine how South Florida communities differ, while keeping clear that demographics alone cannot establish insurance coverage or demand.
+
+- GitHub: [@mintylettuce](https://github.com/mintylettuce)
+- Project repository: [South Florida Insurance Market Analysis](https://github.com/mintylettuce/south-florida-insurance)
+- College: [New College of Florida](https://www.ncf.edu/)
+
+## Data Sources
+
+The analysis uses U.S. Census Bureau 2024 American Community Survey 5-year estimates for Census block groups in Miami-Dade, Broward, and Palm Beach counties, Florida, covering 2020–2024. The estimates describe median household income, median age, population, households, renter-occupied housing, and median home value; they do not measure insurance ownership, prices, or purchasing behavior. Rows missing median income or median age were excluded, and 344 rows have no median home-value estimate; margins of error are not included in the downloaded file. See the [2024 ACS 5-year API reference and variable definitions](https://api.census.gov/data/2024/acs/acs5.html), the [Census data portal](https://data.census.gov/), the [ACS data program](https://www.census.gov/programs-surveys/acs/data.html), and the [2024 Florida block-group TIGER/Line boundary file](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_12_bg_500k.zip) used for the map.

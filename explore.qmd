@@ -1,135 +1,124 @@
 ---
-title: "Explore South Florida"
+title: "Interactive Explorer"
+subtitle: "Filter, compare, and inspect neighborhood estimates"
 ---
 
-Use the dropdown to focus on one county or compare all three. Hover over a point for its block group and estimates; drag across the chart to zoom, then use the plot controls to zoom in or out.
+Choose counties and ranges to narrow the block groups shown in both the scatterplot and table. The filters run in your browser; no separate server is needed. The chart compares income with home value, so block groups without a home-value estimate appear in the table but not as chart points.
 
 ```{r}
-#| label: load-acs-data
+#| label: load-explorer-data
 #| include: false
 
 library(tidyverse)
 library(plotly)
+library(crosstalk)
+library(DT)
 
 county_colors <- c(
-  "Miami-Dade" = "#0072B2",
-  "Broward" = "#E69F00",
-  "Palm Beach" = "#009E73"
+  "Miami-Dade" = "#176c66",
+  "Broward" = "#d36b4c",
+  "Palm Beach" = "#d49c34"
 )
 
-acs_data <- read_csv(
+explorer_data <- read_csv(
   "data/south-florida-block-groups.csv",
   show_col_types = FALSE
 ) |>
-  mutate(county = factor(county, levels = names(county_colors)))
+  mutate(county = factor(county, levels = names(county_colors))) |>
+  select(
+    geoid,
+    block_group,
+    county,
+    median_household_income,
+    median_age,
+    total_population,
+    households,
+    renter_occupied_units,
+    median_home_value
+  )
+
+shared_data <- SharedData$new(
+  explorer_data,
+  key = ~geoid,
+  group = "south-florida-block-groups"
+)
 ```
 
-## Interactive income and age
+## Research question: which areas combine higher income and home value?
 
-Each point is one of **`r format(nrow(acs_data), big.mark = ",")` block groups**. The estimates describe the block group as a whole; they are not measurements of individual residents.
+There are **`r scales::comma(nrow(explorer_data))` block groups** in the starting dataset. Select more than one county if you want to compare areas, then adjust the income and age ranges; use the table's column filters for any variable not shown as a slider.
 
 ```{r}
-#| label: interactive-income-age
-#| fig-height: 7
+#| label: linked-filters-chart-table
 
-plot_ly(
-  data = acs_data,
-  x = ~median_household_income,
-  y = ~median_age,
-  split = ~county,
-  color = ~county,
-  colors = unname(county_colors),
-  type = "scatter",
-  mode = "markers",
-  text = ~block_group,
-  customdata = ~county,
-  hovertemplate = paste0(
-    "Block group: %{text}<br>",
-    "Median household income: $%{x:,.0f}<br>",
-    "Median age: %{y:.1f} years<br>",
-    "County: %{customdata}<extra></extra>"
+filter_controls <- htmltools::div(
+  class = "filter-stack",
+  filter_select(
+    id = "county-filter",
+    label = "County",
+    sharedData = shared_data,
+    group = ~county,
+    multiple = TRUE
   ),
-  marker = list(size = 7, opacity = 0.65)
-) |>
-  layout(
-    title = list(text = "Median income and age by block group"),
-    xaxis = list(
-      title = "Median household income (USD)",
-      tickprefix = "$",
-      separatethousands = TRUE
+  filter_slider(
+    id = "income-filter",
+    label = "Median household income",
+    sharedData = shared_data,
+    column = ~median_household_income,
+    step = 5000,
+    pre = "$"
+  ),
+  filter_slider(
+    id = "age-filter",
+    label = "Median age (years)",
+    sharedData = shared_data,
+    column = ~median_age,
+    step = 1
+  )
+)
+
+bscols(
+  widths = c(3, 9, 12),
+  filter_controls,
+  plot_ly(
+    data = shared_data,
+    x = ~median_household_income,
+    y = ~median_home_value,
+    color = ~county,
+    colors = unname(county_colors),
+    type = "scatter",
+    mode = "markers",
+    text = ~block_group,
+    customdata = ~county,
+    hovertemplate = paste0(
+      "Block group: %{text}<br>",
+      "County: %{customdata}<br>",
+      "Median household income: $%{x:,.0f}<br>",
+      "Median home value: $%{y:,.0f}<extra></extra>"
     ),
-    yaxis = list(title = "Median age (years)"),
-    legend = list(title = list(text = "County"), orientation = "h"),
-    updatemenus = list(
-      list(
-        type = "dropdown",
-        active = 0,
-        x = 0,
-        y = 1.15,
-        buttons = list(
-          list(
-            label = "All counties",
-            method = "restyle",
-            args = list(list(visible = c(TRUE, TRUE, TRUE)))
-          ),
-          list(
-            label = "Miami-Dade",
-            method = "restyle",
-            args = list(list(visible = c(TRUE, FALSE, FALSE)))
-          ),
-          list(
-            label = "Broward",
-            method = "restyle",
-            args = list(list(visible = c(FALSE, TRUE, FALSE)))
-          ),
-          list(
-            label = "Palm Beach",
-            method = "restyle",
-            args = list(list(visible = c(FALSE, FALSE, TRUE)))
-          )
-        )
-      )
-    )
+    marker = list(size = 7, opacity = 0.58)
+  ) |>
+    layout(
+      title = list(text = "Income and home value by block group"),
+      xaxis = list(
+        title = "Median household income (USD)",
+        tickprefix = "$",
+        separatethousands = TRUE
+      ),
+      yaxis = list(
+        title = "Median home value (USD)",
+        tickprefix = "$",
+        separatethousands = TRUE
+      ),
+      legend = list(title = list(text = "County"), orientation = "h")
+    ),
+  datatable(
+    shared_data,
+    rownames = FALSE,
+    filter = "top",
+    options = list(pageLength = 10, scrollX = TRUE, autoWidth = TRUE)
   )
+)
 ```
 
-## Compare county distributions
-
-These boxplots summarize the distribution of block-group median income and median age in each county. A higher box means higher estimates for a typical block group; wide boxes and whiskers show variation within a county.
-
-```{r}
-#| label: county-demographic-boxplots
-#| fig-height: 7
-
-acs_data |>
-  select(county, median_household_income, median_age) |>
-  pivot_longer(
-    cols = c(median_household_income, median_age),
-    names_to = "measure",
-    values_to = "estimate"
-  ) |>
-  mutate(
-    measure = recode(
-      measure,
-      median_household_income = "Median household income (USD)",
-      median_age = "Median age (years)"
-    )
-  ) |>
-  ggplot(aes(x = county, y = estimate, fill = county)) +
-  geom_boxplot(alpha = 0.8, outlier.alpha = 0.2) +
-  facet_wrap(vars(measure), scales = "free_y", ncol = 1) +
-  scale_fill_manual(values = county_colors) +
-  scale_y_continuous(labels = scales::label_comma()) +
-  labs(
-    x = NULL,
-    y = "Block-group estimate",
-    caption = "Each box summarizes block-group estimates, not individual residents."
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    panel.grid.minor = element_blank()
-  )
-```
-
-Data source: [U.S. Census Bureau American Community Survey](https://www.census.gov/programs-surveys/acs/data.html), 2020–2024 five-year estimates.
+Each map area or row is an aggregate Census estimate. A missing home-value estimate remains blank in the table and is excluded from the scatterplot. Use the [Geographic Analysis](geography.qmd) to compare where block groups are located.

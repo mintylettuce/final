@@ -1,0 +1,100 @@
+---
+title: "Demographic Analysis"
+subtitle: "How do age and housing context vary with neighborhood income?"
+---
+
+```{r}
+#| label: load-demographic-data
+#| include: false
+
+library(tidyverse)
+library(plotly)
+library(DT)
+
+county_colors <- c(
+  "Miami-Dade" = "#176c66",
+  "Broward" = "#d36b4c",
+  "Palm Beach" = "#d49c34"
+)
+
+acs_data <- read_csv(
+  "data/south-florida-block-groups.csv",
+  show_col_types = FALSE
+) |>
+  mutate(county = factor(county, levels = names(county_colors)))
+
+demographic_summary <- acs_data |>
+  group_by(county) |>
+  summarise(
+    block_groups = n(),
+    median_age = median(median_age),
+    median_income = median(median_household_income),
+    renter_share = sum(renter_occupied_units, na.rm = TRUE) / sum(households, na.rm = TRUE),
+    median_home_value = median(median_home_value, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+## Research question: do older block groups also have higher incomes?
+
+The relationship is weak overall: the correlation between block-group median age and median household income is **`r round(cor(acs_data$median_age, acs_data$median_household_income), 2)`**. The interactive scatterplot shows why one number is not enough: points vary widely within each county, and the county colors overlap.
+
+Each marker is one block group. Use hover details to compare its county, median age, and median household income; zoom and pan to examine dense clusters. This relationship is descriptive and does not imply that age determines income.
+
+```{r}
+#| label: age-income-scatterplot
+#| fig-height: 7
+
+plot_ly(
+  data = acs_data,
+  x = ~median_age,
+  y = ~median_household_income,
+  color = ~county,
+  colors = unname(county_colors),
+  type = "scatter",
+  mode = "markers",
+  text = ~block_group,
+  customdata = ~county,
+  hovertemplate = paste0(
+    "Block group: %{text}<br>",
+    "County: %{customdata}<br>",
+    "Median age: %{x:.1f} years<br>",
+    "Median household income: $%{y:,.0f}<extra></extra>"
+  ),
+  marker = list(size = 7, opacity = 0.58)
+) |>
+  layout(
+    title = list(text = "Median age and household income by block group"),
+    xaxis = list(title = "Median age (years)"),
+    yaxis = list(
+      title = "Median household income (USD)",
+      tickprefix = "$",
+      separatethousands = TRUE
+    ),
+    legend = list(title = list(text = "County"), orientation = "h")
+  )
+```
+
+## Housing context by county
+
+The table reports each county's median block-group age and the ratio of summed renter-occupied units to summed households. That ratio is a county-level summary of the estimates, not the median renter share of a block group. Home value is shown only as context and is missing for some areas.
+
+```{r}
+#| label: county-demographic-summary
+
+demographic_summary |>
+  transmute(
+    County = county,
+    `Block groups` = block_groups,
+    `Median age (years)` = round(median_age, 1),
+    `Median household income` = scales::dollar(median_income),
+    `Renter units / households` = scales::percent(renter_share, accuracy = 0.1),
+    `Median home value` = scales::dollar(median_home_value)
+  ) |>
+  datatable(
+    rownames = FALSE,
+    options = list(dom = "t", pageLength = 3, ordering = TRUE)
+  )
+```
+
+The ACS estimates are community summaries, not records about named people. See the [Interactive Explorer](explore.qmd) to select counties and income or age ranges, then compare the underlying block-group rows.

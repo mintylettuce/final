@@ -1,68 +1,112 @@
 ---
-title: "South Florida Insurance Market Analysis"
+title: "Neighborhoods in Focus"
+subtitle: "Income, age, and housing estimates across South Florida block groups"
 ---
 
-This project explores demographic and economic characteristics across Miami-Dade, Broward, and Palm Beach counties. These patterns can help describe communities, but they do not tell us whether any person or household will buy insurance.
+This project asks how community-level income, age, and housing estimates vary across Miami-Dade, Broward, and Palm Beach counties. Its purpose is to build context for questions about insurance markets, not to predict who has or will purchase insurance.
 
-## Income and age across block groups
+::: {.insight-callout}
+**A useful starting point:** income and home value are positively associated across block groups, but the relationship does not establish cause, affordability, insurance coverage, or demand. Explore the county summaries, map, and filters before drawing conclusions.
+:::
 
 ```{r}
-#| label: load-acs-data
+#| label: load-home-data
 #| include: false
 
 library(tidyverse)
+library(plotly)
+
+county_colors <- c(
+  "Miami-Dade" = "#176c66",
+  "Broward" = "#d36b4c",
+  "Palm Beach" = "#d49c34"
+)
 
 acs_data <- read_csv(
   "data/south-florida-block-groups.csv",
   show_col_types = FALSE
 ) |>
-  mutate(
-    county = factor(
-      county,
-      levels = c("Miami-Dade", "Broward", "Palm Beach")
-    )
-  )
+  mutate(county = factor(county, levels = names(county_colors)))
+
+complete_housing <- acs_data |>
+  filter(!is.na(median_home_value))
+
+income_home_correlation <- cor(
+  complete_housing$median_household_income,
+  complete_housing$median_home_value
+)
 ```
 
-Each point represents one Census block group. The 2024 ACS five-year estimates show a weak overall relationship between median age and median household income (correlation: `r round(cor(acs_data$median_age, acs_data$median_household_income), 2)`). The county colors overlap, and there is wide variation within each county.
+## Start with the neighborhood-level picture
+
+The 2024 American Community Survey (ACS) five-year estimates cover 2020–2024. Each row represents a Census block group, not an individual household. The county medians below give a quick orientation; the pages linked in the navigation show how much variation those summaries hide.
+
+::: {.kpi-grid}
+::: {.kpi}
+**Block groups**
+
+`r scales::comma(nrow(acs_data))`
+:::
+
+::: {.kpi}
+**Counties**
+
+`r dplyr::n_distinct(acs_data$county)`
+:::
+
+::: {.kpi}
+**Median block-group income**
+
+`r scales::dollar(median(acs_data$median_household_income))`
+:::
+
+::: {.kpi}
+**Median home value**
+
+`r scales::dollar(median(acs_data$median_home_value, na.rm = TRUE))`
+:::
+:::
+
+## How do income and home value move together?
+
+Among the `r scales::comma(nrow(complete_housing))` block groups with both estimates, the correlation is **`r round(income_home_correlation, 2)`**. That is a positive association in these area-level estimates, not evidence that income causes home values or that either predicts insurance behavior. Hover over points to inspect estimates and county.
 
 ```{r}
-#| label: income-age-scatterplot
-#| fig-width: 10
-#| fig-height: 6
-#| fig-alt: "Scatterplot of median household income and median age for South Florida Census block groups, colored by county."
+#| label: income-home-value-scatterplot
+#| fig-height: 7
 
-ggplot(
-  acs_data,
-  aes(
-    x = median_household_income,
-    y = median_age,
-    color = county
-  )
-) +
-  geom_point(alpha = 0.45, size = 1.3) +
-  scale_color_manual(
-    values = c(
-      "Miami-Dade" = "#0072B2",
-      "Broward" = "#E69F00",
-      "Palm Beach" = "#009E73"
-    )
-  ) +
-  scale_x_continuous(
-    labels = scales::label_dollar(scale = 0.001, suffix = "k", accuracy = 1)
-  ) +
-  labs(
-    title = "Income and age vary across South Florida",
-    x = "Median household income (USD)",
-    y = "Median age (years)",
-    color = "County",
-    caption = "Source: U.S. Census Bureau, 2020–2024 ACS 5-year estimates."
-  ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    panel.grid.minor = element_blank()
+plot_ly(
+  data = complete_housing,
+  x = ~median_household_income,
+  y = ~median_home_value,
+  color = ~county,
+  colors = unname(county_colors),
+  type = "scatter",
+  mode = "markers",
+  text = ~block_group,
+  customdata = ~county,
+  hovertemplate = paste0(
+    "Block group: %{text}<br>",
+    "County: %{customdata}<br>",
+    "Median household income: $%{x:,.0f}<br>",
+    "Median home value: $%{y:,.0f}<extra></extra>"
+  ),
+  marker = list(size = 7, opacity = 0.62)
+) |>
+  layout(
+    title = list(text = "Higher-income block groups tend to have higher home values"),
+    xaxis = list(
+      title = "Median household income (USD)",
+      tickprefix = "$",
+      separatethousands = TRUE
+    ),
+    yaxis = list(
+      title = "Median home value (USD)",
+      tickprefix = "$",
+      separatethousands = TRUE
+    ),
+    legend = list(title = list(text = "County"), orientation = "h")
   )
 ```
 
-The graph uses **`r format(nrow(acs_data), big.mark = ",")` block groups**. The download retained rows with non-missing median income and median age; auxiliary housing and population estimates may still be missing. See the [ACS data source](https://www.census.gov/programs-surveys/acs/data.html).
+Median home value is unavailable for 344 block groups, so those rows are not shown in this comparison. Continue to the [Overview](story.qmd) for county distributions, or open the [Interactive Explorer](explore.qmd) to filter block groups and inspect the estimates yourself.

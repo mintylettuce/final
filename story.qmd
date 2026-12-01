@@ -1,8 +1,11 @@
 ---
-title: "Insurance Market Opportunities"
+title: "Overview"
+subtitle: "What the county-level summaries show, and what they leave out"
 ---
 
-## What stands out in the income data?
+## Research question: how different are county income distributions?
+
+The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.
 
 ```{r}
 #| label: load-acs-data
@@ -12,9 +15,9 @@ library(tidyverse)
 library(ggplot2)
 
 county_colors <- c(
-  "Miami-Dade" = "#0072B2",
-  "Broward" = "#E69F00",
-  "Palm Beach" = "#009E73"
+  "Miami-Dade" = "#176c66",
+  "Broward" = "#d36b4c",
+  "Palm Beach" = "#d49c34"
 )
 
 acs_data <- read_csv(
@@ -29,12 +32,15 @@ income_summary <- acs_data |>
     median_income = median(median_household_income),
     income_q1 = quantile(median_household_income, 0.25),
     income_q3 = quantile(median_household_income, 0.75),
+    block_groups = n(),
     median_age = median(median_age),
     .groups = "drop"
   )
 ```
 
-In these block-group estimates, Palm Beach has the highest median household income (`r scales::dollar(income_summary$median_income[income_summary$county == "Palm Beach"])`), followed by Broward (`r scales::dollar(income_summary$median_income[income_summary$county == "Broward"])`) and Miami-Dade (`r scales::dollar(income_summary$median_income[income_summary$county == "Miami-Dade"])`). The distributions overlap, and each county has block groups spanning a wide income range; county averages alone would hide that local variation.
+The median block-group income is `r scales::dollar(income_summary$median_income[income_summary$county == "Palm Beach"])` in Palm Beach, `r scales::dollar(income_summary$median_income[income_summary$county == "Broward"])` in Broward, and `r scales::dollar(income_summary$median_income[income_summary$county == "Miami-Dade"])` in Miami-Dade. The difference between the highest and lowest county medians is about `r scales::dollar(max(income_summary$median_income) - min(income_summary$median_income))`. These are medians across block groups, with each area counted once rather than weighted by its population.
+
+The middle half of block-group incomes also overlaps across counties. The density curves show the distribution's shape; dashed lines mark each county's median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.
 
 ```{r}
 #| label: county-income-distributions
@@ -66,8 +72,8 @@ ggplot(
     labels = scales::label_dollar(scale = 0.001, suffix = "k", accuracy = 1)
   ) +
   labs(
-    title = "Block-group incomes vary within every county",
-    subtitle = "Dashed lines mark each county's median block-group estimate",
+    title = "Neighborhood incomes overlap across county lines",
+    subtitle = "Each observation is one block group's median household income",
     x = "Median household income (USD)",
     y = "Relative density",
     caption = "Source: U.S. Census Bureau, 2020–2024 ACS 5-year estimates."
@@ -79,10 +85,10 @@ ggplot(
   )
 ```
 
-The chart gives each block group equal weight, so it describes neighborhoods rather than the distribution of individual residents. Median age, population, household counts, renter-occupied units, and home values add useful context: for example, income and housing values may help frame affordability questions, while age and household patterns may suggest different life-stage needs to investigate.
+The source is a pooled **2020–2024 ACS five-year estimate**, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The [Geographic Analysis](geography.qmd) adds neighborhood location, and the [Demographic Analysis](demographics.qmd) compares age and renter-occupied housing with income.
 
-These are clues for further research, **not evidence of insurance purchasing behavior**. Census demographics cannot show who has insurance, what coverage people prefer, or whether anyone will buy a policy; actual demand also depends on prices, risk, eligibility, preferences, and existing coverage.
+Income, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do **not** show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage.
 
-## Data sources
+## Reading the estimates
 
-This analysis uses Miami-Dade, Broward, and Palm Beach County block groups from the [2024 ACS 5-year API](https://api.census.gov/data/2024/acs/acs5.html). The [Census Bureau ACS data page](https://www.census.gov/programs-surveys/acs/data.html) describes the survey and its estimates. Block groups missing median income or median age were excluded; auxiliary estimates may still be missing.
+Each block group has a survey estimate and its own uncertainty. The downloaded file contains the estimates but not their margins of error, so small differences should be treated cautiously. The dataset includes 3,589 block groups after excluding rows without median income or median age; 344 of those rows do not have a median home-value estimate.
