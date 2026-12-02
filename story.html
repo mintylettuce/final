@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Overview – South Florida Insurance Market Analysis</title>
+<title>Follow the Money – COASTLINE | Market Intelligence</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -74,6 +74,15 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -87,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">South Florida Insurance Market Analysis</span>
+    <span class="navbar-title">COASTLINE | Market Intelligence</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -101,20 +110,20 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./story.html" aria-current="page"> 
-<span class="menu-text">Overview</span></a>
+    <a class="nav-link" href="./demographics.html"> 
+<span class="menu-text">Meet the Market</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./geography.html"> 
-<span class="menu-text">Geographic Analysis</span></a>
+<span class="menu-text">Location Matters</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./demographics.html"> 
-<span class="menu-text">Demographic Analysis</span></a>
+    <a class="nav-link active" href="./story.html" aria-current="page"> 
+<span class="menu-text">Follow the Money</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./explore.html"> 
-<span class="menu-text">Interactive Explorer</span></a>
+<span class="menu-text">Market Intelligence</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -146,8 +155,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Overview</h1>
-<p class="subtitle lead">What the county-level summaries show, and what they leave out</p>
+<h1 class="title">Follow the Money</h1>
+<p class="subtitle lead">Income, housing values, and the economic differences within one region.</p>
 </div>
 
 
@@ -168,7 +177,17 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="research-question-how-different-are-county-income-distributions">Research question: how different are county income distributions?</h2>
 <p>The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.</p>
 <p>The median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.</p>
-<p>The middle half of block-group incomes also overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.</p>
+<p>The middle half of block-group incomes also overlaps across counties. The comparison below pairs each county’s median income with its median owner-occupied home value. The measures use different scales and are shown separately; neither is a direct measure of affordability.</p>
+<div class="viz-panel">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-8da9d82c18efee8668af" style="width:100%;height:510px;"></div>
+<script type="application/json" data-for="htmlwidget-8da9d82c18efee8668af">{"x":{"data":[{"x":[76380.5,80713,86983.5],"y":["Miami-Dade","Broward","Palm Beach"],"orientation":"h","marker":{"color":["#10B981","#F5B942","#60A5FA"],"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{y}<br>Median household income: $%{x:,.0f}<extra><\/extra>","%{y}<br>Median household income: $%{x:,.0f}<extra><\/extra>","%{y}<br>Median household income: $%{x:,.0f}<extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[457000,418300,445000],"y":["Miami-Dade","Broward","Palm Beach"],"orientation":"h","marker":{"color":["#10B981","#F5B942","#60A5FA"],"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{y}<br>Median home value: $%{x:,.0f}<extra><\/extra>","%{y}<br>Median home value: $%{x:,.0f}<extra><\/extra>","%{y}<br>Median home value: $%{x:,.0f}<extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x2","yaxis":"y2","frame":null}],"layout":{"xaxis":{"domain":[0,0.47999999999999998],"automargin":true,"title":"Median household income (USD)","tickprefix":"$","anchor":"y","gridcolor":"#334155"},"xaxis2":{"domain":[0.52000000000000002,1],"automargin":true,"title":"Median home value (USD)","tickprefix":"$","anchor":"y2","gridcolor":"#334155"},"yaxis2":{"domain":[0,1],"automargin":true,"type":"category","categoryorder":"array","categoryarray":["Miami-Dade","Broward","Palm Beach"],"anchor":"x2","gridcolor":"#334155"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","categoryorder":"array","categoryarray":["Miami-Dade","Broward","Palm Beach"],"anchor":"x","gridcolor":"#334155"},"annotations":[],"shapes":[],"images":[],"margin":{"b":90,"l":60,"t":25,"r":10},"hovermode":"closest","showlegend":false,"font":{"family":"Inter, sans-serif","color":"#E2E8F0"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","hoverlabel":{"bgcolor":"#1E293B","font":{"color":"#F8FAFC"}}},"attrs":{"56c33fa8e668":{"x":{},"y":{},"orientation":"h","marker":{"color":["#10B981","#F5B942","#60A5FA"]},"hovertemplate":"%{y}<br>Median household income: $%{x:,.0f}<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"},"56c344833921":{"x":{},"y":{},"orientation":"h","marker":{"color":["#10B981","#F5B942","#60A5FA"]},"hovertemplate":"%{y}<br>Median home value: $%{x:,.0f}<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"subplot":true,"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p>The renter-unit-to-household ratio is <strong>47.6%</strong> in Miami-Dade, <strong>36.0%</strong> in Broward, and <strong>29.4%</strong> in Palm Beach. This county-level ratio summarizes housing tenure; it is not a neighborhood median or a measure of insurance demand.</p>
+<p>The middle half of block-group incomes overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -178,7 +197,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>The source is a pooled <strong>2020–2024 ACS five-year estimate</strong>, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The <a href="./geography.html">Geographic Analysis</a> adds neighborhood location, and the <a href="./demographics.html">Demographic Analysis</a> compares age and renter-occupied housing with income.</p>
+<p>The source is a pooled <strong>2020–2024 ACS five-year estimate</strong>, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. <a href="./geography.html">Location Matters</a> adds neighborhood location, and <a href="./demographics.html">Meet the Market</a> compares age and renter-occupied housing with income.</p>
 <p>Income, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do <strong>not</strong> show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage.</p>
 </section>
 <section id="reading-the-estimates" class="level2">

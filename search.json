@@ -2,72 +2,79 @@
   {
     "objectID": "story.html",
     "href": "story.html",
-    "title": "Overview",
+    "title": "Follow the Money",
     "section": "",
-    "text": "The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.\nThe median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.\nThe middle half of block-group incomes also overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.\n\n\n\n\n\n\n\n\n\nThe source is a pooled 2020–2024 ACS five-year estimate, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The Geographic Analysis adds neighborhood location, and the Demographic Analysis compares age and renter-occupied housing with income.\nIncome, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do not show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage."
+    "text": "The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.\nThe median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.\nThe middle half of block-group incomes also overlaps across counties. The comparison below pairs each county’s median income with its median owner-occupied home value. The measures use different scales and are shown separately; neither is a direct measure of affordability.\n\n\n\n\n\n\n\n\nThe renter-unit-to-household ratio is 47.6% in Miami-Dade, 36.0% in Broward, and 29.4% in Palm Beach. This county-level ratio summarizes housing tenure; it is not a neighborhood median or a measure of insurance demand.\nThe middle half of block-group incomes overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.\n\n\n\n\n\n\n\n\n\nThe source is a pooled 2020–2024 ACS five-year estimate, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. Location Matters adds neighborhood location, and Meet the Market compares age and renter-occupied housing with income.\nIncome, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do not show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage."
   },
   {
     "objectID": "story.html#research-question-how-different-are-county-income-distributions",
     "href": "story.html#research-question-how-different-are-county-income-distributions",
-    "title": "Overview",
+    "title": "Follow the Money",
     "section": "",
-    "text": "The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.\nThe median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.\nThe middle half of block-group incomes also overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.\n\n\n\n\n\n\n\n\n\nThe source is a pooled 2020–2024 ACS five-year estimate, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The Geographic Analysis adds neighborhood location, and the Demographic Analysis compares age and renter-occupied housing with income.\nIncome, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do not show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage."
+    "text": "The median block-group household income is highest in Palm Beach County, but a county median is not a description of every neighborhood. This page compares the full distributions and makes the spread within each county visible.\nThe median block-group income is $86,983.50 in Palm Beach, $80,713 in Broward, and $76,380.50 in Miami-Dade. The difference between the highest and lowest county medians is about $10,603. These are medians across block groups, with each area counted once rather than weighted by its population.\nThe middle half of block-group incomes also overlaps across counties. The comparison below pairs each county’s median income with its median owner-occupied home value. The measures use different scales and are shown separately; neither is a direct measure of affordability.\n\n\n\n\n\n\n\n\nThe renter-unit-to-household ratio is 47.6% in Miami-Dade, 36.0% in Broward, and 29.4% in Palm Beach. This county-level ratio summarizes housing tenure; it is not a neighborhood median or a measure of insurance demand.\nThe middle half of block-group incomes overlaps across counties. The density curves show the distribution’s shape; dashed lines mark each county’s median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.\n\n\n\n\n\n\n\n\n\nThe source is a pooled 2020–2024 ACS five-year estimate, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. Location Matters adds neighborhood location, and Meet the Market compares age and renter-occupied housing with income.\nIncome, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do not show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage."
   },
   {
     "objectID": "story.html#reading-the-estimates",
     "href": "story.html#reading-the-estimates",
-    "title": "Overview",
+    "title": "Follow the Money",
     "section": "Reading the estimates",
     "text": "Reading the estimates\nEach block group has a survey estimate and its own uncertainty. The downloaded file contains the estimates but not their margins of error, so small differences should be treated cautiously. The dataset includes 3,589 block groups after excluding rows without median income or median age; 344 of those rows do not have a median home-value estimate."
   },
   {
     "objectID": "geography.html",
     "href": "geography.html",
-    "title": "Geographic Analysis",
+    "title": "Location Matters",
     "section": "",
-    "text": "This map compares estimates at the Census block-group scale. Select a measure in the layer control, then hover or click an area for its name and estimate. The map shows neighborhood-level patterns rather than boundaries of insurance markets or individual risk."
+    "text": "This map compares estimates at the Census block-group scale. Choose a measure from the layer control, then hover or click an area for its name and estimate. The map shows patterns in places—not boundaries of insurance markets or individual risk.\nThe county medians point to different neighborhood profiles: median block-group income is highest in Palm Beach ($86,983.50), while median age is highest in Palm Beach (45.4 years). The map makes the variation within each county visible."
   },
   {
-    "objectID": "geography.html#compare-neighborhood-estimates",
-    "href": "geography.html#compare-neighborhood-estimates",
-    "title": "Geographic Analysis",
-    "section": "Compare neighborhood estimates",
-    "text": "Compare neighborhood estimates\nThe map uses income, median age, and median home value as separate layers. Gray areas have no home-value estimate. Census block groups are small statistical areas, so their outlines are useful for comparing places but are not property-level boundaries.\n\n\n\n\n\n\nThe GeoJSON boundaries are generalized 2024 Census TIGER/Line block groups joined locally to the ACS data by GEOID. The map tiles come from CartoDB Positron; the estimates and boundary shapes are bundled with the site, so the interactive map does not require an R server or Census API key at viewing time."
+    "objectID": "geography.html#explore-the-neighborhood-layers",
+    "href": "geography.html#explore-the-neighborhood-layers",
+    "title": "Location Matters",
+    "section": "Explore the neighborhood layers",
+    "text": "Explore the neighborhood layers\nUse the layer selector to switch between income, median age, and home value. Hover for a quick read; click a block group to keep its details open. Gray areas have no home-value estimate. Census block groups are statistical areas, not property-level boundaries.\n\n\n\n\n\n\nThe GeoJSON boundaries are generalized 2024 Census TIGER/Line block groups joined locally to ACS estimates by GEOID. The map tiles use CartoDB Dark Matter; the estimates and boundary shapes are bundled with the site, so the map does not need an R server or Census API key at viewing time."
   },
   {
     "objectID": "demographics.html",
     "href": "demographics.html",
-    "title": "Demographic Analysis",
+    "title": "Meet the Market",
     "section": "",
-    "text": "The relationship is weak overall: the correlation between block-group median age and median household income is 0.06. The interactive scatterplot shows why one number is not enough: points vary widely within each county, and the county colors overlap.\nEach marker is one block group. Use hover details to compare its county, median age, and median household income; zoom and pan to examine dense clusters. This relationship is descriptive and does not imply that age determines income."
+    "text": "The region’s median block-group age is 42.6 years. County medians range from 41.7 to 45.4 years—a useful reminder that one regional profile can hide distinct local populations."
   },
   {
-    "objectID": "demographics.html#research-question-do-older-block-groups-also-have-higher-incomes",
-    "href": "demographics.html#research-question-do-older-block-groups-also-have-higher-incomes",
-    "title": "Demographic Analysis",
-    "section": "",
-    "text": "The relationship is weak overall: the correlation between block-group median age and median household income is 0.06. The interactive scatterplot shows why one number is not enough: points vary widely within each county, and the county colors overlap.\nEach marker is one block group. Use hover details to compare its county, median age, and median household income; zoom and pan to examine dense clusters. This relationship is descriptive and does not imply that age determines income."
+    "objectID": "demographics.html#start-with-age",
+    "href": "demographics.html#start-with-age",
+    "title": "Meet the Market",
+    "section": "Start with age",
+    "text": "Start with age\nThe distributions overlap, but their shapes differ. Each bar shows the share of block groups in an age interval, not the share of people; use the legend to compare counties and hover for interval details."
+  },
+  {
+    "objectID": "demographics.html#does-age-move-with-income",
+    "href": "demographics.html#does-age-move-with-income",
+    "title": "Meet the Market",
+    "section": "Does age move with income?",
+    "text": "Does age move with income?\nThe relationship is weak overall: the correlation between block-group median age and median household income is 0.06. The interactive scatterplot shows why one number is not enough: points vary widely within each county, and the county colors overlap.\nEach marker is one block group. Use hover details to compare its county, median age, and median household income; zoom and pan to examine dense clusters. This relationship is descriptive and does not imply that age determines income."
   },
   {
     "objectID": "demographics.html#housing-context-by-county",
     "href": "demographics.html#housing-context-by-county",
-    "title": "Demographic Analysis",
+    "title": "Meet the Market",
     "section": "Housing context by county",
-    "text": "Housing context by county\nThe table reports each county’s median block-group age and the ratio of summed renter-occupied units to summed households. That ratio is a county-level summary of the estimates, not the median renter share of a block group. Home value is shown only as context and is missing for some areas.\n\n\n\n\n\n\nThe ACS estimates are community summaries, not records about named people. See the Interactive Explorer to select counties and income or age ranges, then compare the underlying block-group rows."
+    "text": "Housing context by county\nThe table reports each county’s median block-group age and the ratio of summed renter-occupied units to summed households. That ratio is a county-level summary of the estimates, not the median renter share of a block group. Home value is shown only as context and is missing for some areas.\n\n\n\n\n\n\nThe ACS estimates are community summaries, not records about named people. Continue to Location Matters to see where these differences appear, or use Market Intelligence to select counties and age or income ranges."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "My name is Ethan Brattli, and I am a student at New College of Florida with academic interests in finance, business, economics, and data analytics. I am interested in using data to understand market trends, identify business opportunities, and make informed financial decisions. This project uses public demographic data to examine how South Florida communities differ, while keeping clear that demographics alone cannot establish insurance coverage or demand.\n\nGitHub: @mintylettuce\nProject repository: South Florida Insurance Market Analysis\nCollege: New College of Florida"
+    "text": "My name is Ethan Brattli, and I am a student at New College of Florida with academic interests in finance, business, economics, and data analytics. I am interested in using data to understand market trends, identify business opportunities, and make informed financial decisions. Coastline explores public demographic estimates as context for insurance-market questions—not as evidence of who is insured or likely to buy coverage.\n\nGitHub: @mintylettuce\nProject repository: South Florida Insurance Market Analysis\nCollege: New College of Florida"
   },
   {
     "objectID": "about.html#about-me",
     "href": "about.html#about-me",
     "title": "About",
     "section": "",
-    "text": "My name is Ethan Brattli, and I am a student at New College of Florida with academic interests in finance, business, economics, and data analytics. I am interested in using data to understand market trends, identify business opportunities, and make informed financial decisions. This project uses public demographic data to examine how South Florida communities differ, while keeping clear that demographics alone cannot establish insurance coverage or demand.\n\nGitHub: @mintylettuce\nProject repository: South Florida Insurance Market Analysis\nCollege: New College of Florida"
+    "text": "My name is Ethan Brattli, and I am a student at New College of Florida with academic interests in finance, business, economics, and data analytics. I am interested in using data to understand market trends, identify business opportunities, and make informed financial decisions. Coastline explores public demographic estimates as context for insurance-market questions—not as evidence of who is insured or likely to buy coverage.\n\nGitHub: @mintylettuce\nProject repository: South Florida Insurance Market Analysis\nCollege: New College of Florida"
   },
   {
     "objectID": "about.html#data-sources",
@@ -77,38 +84,52 @@
     "text": "Data Sources\nThe analysis uses U.S. Census Bureau 2024 American Community Survey 5-year estimates for Census block groups in Miami-Dade, Broward, and Palm Beach counties, Florida, covering 2020–2024. The estimates describe median household income, median age, population, households, renter-occupied housing, and median home value; they do not measure insurance ownership, prices, or purchasing behavior. Rows missing median income or median age were excluded, and 344 rows have no median home-value estimate; margins of error are not included in the downloaded file. See the 2024 ACS 5-year API reference and variable definitions, the Census data portal, the ACS data program, and the 2024 Florida block-group TIGER/Line boundary file used for the map."
   },
   {
-    "objectID": "explore.html",
-    "href": "explore.html",
-    "title": "Interactive Explorer",
-    "section": "",
-    "text": "Choose counties and ranges to narrow the block groups shown in both the scatterplot and table. The filters run in your browser; no separate server is needed. The chart compares income with home value, so block groups without a home-value estimate appear in the table but not as chart points."
+    "objectID": "about.html#how-to-read-the-results",
+    "href": "about.html#how-to-read-the-results",
+    "title": "About",
+    "section": "How to read the results",
+    "text": "How to read the results\nThe analysis compares area-level estimates, with each block group counted once unless a chart says otherwise. Estimates have sampling uncertainty; margins of error were not retained in the downloaded file. The pooled 2020–2024 estimates are cross-sectional, not five annual observations. Patterns may suggest questions for further research, but they cannot establish causation, individual circumstances, property risk, affordability, insurance coverage, or market demand."
   },
   {
-    "objectID": "explore.html#research-question-which-areas-combine-higher-income-and-home-value",
-    "href": "explore.html#research-question-which-areas-combine-higher-income-and-home-value",
-    "title": "Interactive Explorer",
-    "section": "Research question: which areas combine higher income and home value?",
-    "text": "Research question: which areas combine higher income and home value?\nThere are 3,589 block groups in the starting dataset. Select more than one county if you want to compare areas, then adjust the income and age ranges; use the table’s column filters for any variable not shown as a slider.\n\n\nWarning in bscols(widths = c(3, 9, 12), filter_controls, layout(plot_ly(data =\nshared_data, : Sum of bscol width units is greater than 12\n\n\nWarning: Ignoring 344 observations\n\n\n\n\n\n\n\nCounty\n\n\n\n\n\n\nMedian household income\n\n\n\n\nMedian age (years)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach map area or row is an aggregate Census estimate. A missing home-value estimate remains blank in the table and is excluded from the scatterplot. Use the Geographic Analysis to compare where block groups are located."
+    "objectID": "explore.html",
+    "href": "explore.html",
+    "title": "Market Intelligence",
+    "section": "",
+    "text": "Select counties and ranges to narrow the block groups shown in both the scatterplot and table. These browser-based filters update together; no separate server is needed. Areas without a home-value estimate remain in the table but cannot appear in the chart."
+  },
+  {
+    "objectID": "explore.html#find-the-pattern-that-interests-you",
+    "href": "explore.html#find-the-pattern-that-interests-you",
+    "title": "Market Intelligence",
+    "section": "Find the pattern that interests you",
+    "text": "Find the pattern that interests you\nThere are 3,589 block groups in the starting dataset. Select more than one county if you want to compare areas, then adjust the income and age ranges; use the table’s column filters for any variable not shown as a slider.\n\n\n\nWarning in bscols(widths = c(3, 9, 12), filter_controls,\nconfig(layout(plot_ly(data = shared_data, : Sum of bscol width units is greater\nthan 12\n\n\nWarning: Ignoring 344 observations\n\n\n\n\n\n\n\nCounty\n\n\n\n\n\n\nMedian household income\n\n\n\n\nMedian age (years)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach point or row is an aggregate Census estimate. A missing home-value estimate remains blank in the table and is excluded from the scatterplot. Use Location Matters to compare where block groups are located."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Neighborhoods in Focus",
+    "title": "South Florida, in sharper focus.",
     "section": "",
-    "text": "This project asks how community-level income, age, and housing estimates vary across Miami-Dade, Broward, and Palm Beach counties. Its purpose is to build context for questions about insurance markets, not to predict who has or will purchase insurance."
+    "text": "REGIONAL MARKET BRIEF  ·  2020–2024 ACS\nThe shape of a market is written in its neighborhoods. Explore what public Census estimates reveal—and what they cannot tell us—across three South Florida counties.\nExplore the data →"
   },
   {
-    "objectID": "index.html#start-with-the-neighborhood-level-picture",
-    "href": "index.html#start-with-the-neighborhood-level-picture",
-    "title": "Neighborhoods in Focus",
-    "section": "Start with the neighborhood-level picture",
-    "text": "Start with the neighborhood-level picture\nThe 2024 American Community Survey (ACS) five-year estimates cover 2020–2024. Each row represents a Census block group, not an individual household. The county medians below give a quick orientation; the pages linked in the navigation show how much variation those summaries hide.\n\n\nBlock groups\n3,589\n\n\nCounties\n3\n\n\nMedian block-group income\n$80,511\n\n\nMedian home value\n$444,300"
+    "objectID": "index.html#read-the-signal-not-just-the-headline",
+    "href": "index.html#read-the-signal-not-just-the-headline",
+    "title": "South Florida, in sharper focus.",
+    "section": "Read the signal, not just the headline",
+    "text": "Read the signal, not just the headline\nEvery estimate here describes a Census block group, not a person, household, property, or insurance customer. These patterns offer useful market context, but they do not measure insurance coverage, premiums, risk, or demand.\n\nA first signal: Among the 3,245 areas with both estimates, income and home value move together (correlation 0.7). That association is descriptive—not proof of cause, affordability, or insurance behavior."
   },
   {
-    "objectID": "index.html#how-do-income-and-home-value-move-together",
-    "href": "index.html#how-do-income-and-home-value-move-together",
-    "title": "Neighborhoods in Focus",
-    "section": "How do income and home value move together?",
-    "text": "How do income and home value move together?\nAmong the 3,245 block groups with both estimates, the correlation is 0.7. That is a positive association in these area-level estimates, not evidence that income causes home values or that either predicts insurance behavior. Hover over points to inspect estimates and county.\n\n\n\n\n\n\nMedian home value is unavailable for 344 block groups, so those rows are not shown in this comparison. Continue to the Overview for county distributions, or open the Interactive Explorer to filter block groups and inspect the estimates yourself."
+    "objectID": "index.html#one-region-many-neighborhood-markets",
+    "href": "index.html#one-region-many-neighborhood-markets",
+    "title": "South Florida, in sharper focus.",
+    "section": "One region, many neighborhood markets",
+    "text": "One region, many neighborhood markets\nThe scatterplot compares each block group’s median household income with its median home value. Hover over a point for its county and estimates; zoom in to explore the distribution rather than relying on a single regional average.\n\n\n\n\n\n\n\n\nContinue the story: compare age and housing in Meet the Market, explore neighborhood patterns in Location Matters, or inspect the underlying estimates in Market Intelligence."
+  },
+  {
+    "objectID": "index.html#explore-the-intelligence",
+    "href": "index.html#explore-the-intelligence",
+    "title": "South Florida, in sharper focus.",
+    "section": "Explore the intelligence",
+    "text": "Explore the intelligence\n\n\n01   /   PEOPLE\n\nMeet the Market\nSee how age, income, and renter-occupied housing vary between and within counties.\nExplore demographics →\n\n\n\n02   /   PLACE\n\nLocation Matters\nMove from county summaries to the Census block groups that make up the region.\nOpen the map →\n\n\n\n03   /   ECONOMY\n\nFollow the Money\nCompare neighborhood income distributions and the housing context around them.\nRead the analysis →\n\n\n\n04   /   DISCOVERY\n\nMarket Intelligence\nFilter counties and estimates, then inspect the block groups behind the patterns.\nOpen the explorer →"
   }
 ]
