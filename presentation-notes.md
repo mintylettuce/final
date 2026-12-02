@@ -2,15 +2,15 @@
 
 ## Project summary
 
-This project uses 2024 U.S. Census Bureau American Community Survey (ACS) five-year estimates to compare neighborhood-level income, age, population, household, renter-occupied housing, and home-value estimates across Miami-Dade, Broward, and Palm Beach counties. It provides demographic context for insurance-market questions; it does not measure insurance coverage, premiums, risk, or purchasing behavior.
+Coastline uses 2024 U.S. Census Bureau American Community Survey (ACS) five-year estimates to compare neighborhood-level income, age, population, household, renter-occupied housing, and home-value estimates across Miami-Dade, Broward, and Palm Beach counties. It provides demographic context for insurance-market questions; it does not measure insurance coverage, premiums, risk, or purchasing behavior.
 
 ## Page walkthrough
 
-- **Home:** introduces the research scope, reports the number of block groups and overall medians, and uses an interactive Plotly scatterplot to compare median household income with median home value. Hover reveals each block group's estimates and county.
-- **Overview:** retains the original county income-distribution story. The density curves show the distribution of block-group median incomes in each county, and dashed lines mark the county medians.
-- **Geographic Analysis:** displays local block-group polygons using Leaflet. The layer selector changes between median income, median age, and median home value; labels and popups show individual area estimates.
-- **Demographic Analysis:** uses a Plotly scatterplot to compare median age and median household income, colored by county. A sortable DataTables table summarizes county medians and the renter-unit-to-household ratio.
-- **Interactive Explorer:** uses Crosstalk `SharedData` so county, income, and age controls filter both a Plotly income/home-value scatterplot and a searchable DataTables table in the browser.
+- **Home:** introduces the research scope, animates four dataset metrics, and uses an interactive Plotly scatterplot to compare median household income with median home value. Hover reveals each block group's estimates and county.
+- **Meet the Market:** compares county age distributions with an interactive Plotly histogram, then retains the age/income scatterplot and sortable county housing summary.
+- **Location Matters:** displays local block-group polygons on a dark Leaflet basemap. The layer selector changes between median income, median age, and median home value; hover labels and clickable popups show area estimates.
+- **Follow the Money:** compares county income and home-value medians interactively and retains the income-distribution density plot.
+- **Market Intelligence:** uses Crosstalk `SharedData` so county, income, and age controls filter both a Plotly income/home-value scatterplot and a searchable DataTables table in the browser.
 - **About:** gives the author and project links, then describes the source data, coverage, and limitations in two sections. Email is intentionally not displayed at the author's request.
 
 ## Data collection and processing
@@ -28,7 +28,7 @@ The source is the 2024 ACS 5-year survey, which pools responses collected from 2
 
 Each observation is identified by its Census GEOID and represents a block group, not a person or a sampled household. The script removes block groups missing median household income or median age. The resulting CSV has 3,589 rows. Median home value is missing for 344 of those rows; the other listed estimates are present in this download. The map uses generalized 2024 Census TIGER/Line block-group boundaries retrieved with `tigris`, transformed to longitude/latitude, and saved as GeoJSON. The 3,589 ACS GEOIDs all match a boundary. The 3,943 source boundary features include areas without a row in the cleaned ACS file; those unmatched features are not drawn on the map.
 
-The estimates and GeoJSON are stored locally under `data/`, so the published widgets need no API key or R server. Basemap tiles are requested from CartoDB Positron in the visitor's browser. The ACS API key is needed only to rerun `download.R` and is stored outside the repository in the user's `.Renviron` file.
+The estimates and GeoJSON are stored locally under `data/`, so the published widgets need no API key or R server. Basemap tiles are requested from CartoDB Dark Matter in the visitor's browser. The ACS API key is needed only to rerun `download.R` and is stored outside the repository in the user's `.Renviron` file.
 
 ## Calculations and findings
 

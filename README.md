@@ -1,16 +1,16 @@
-# South Florida Insurance Market Analysis
+# Coastline | South Florida Market Intelligence
 
-A Quarto website exploring income, age, population, households, renter-occupied housing, and home values across Census block groups in Miami-Dade, Broward, and Palm Beach counties. The site combines an income-distribution story with an interactive boundary map, demographic comparisons, and a linked filter/chart/table explorer.
+A Quarto website exploring income, age, population, households, renter-occupied housing, and home values across Census block groups in Miami-Dade, Broward, and Palm Beach counties. Its story-led navigation combines demographic comparisons, an interactive boundary map, regional economic analysis, and a linked filter/chart/table explorer.
 
 The data are 2024 American Community Survey 5-year estimates covering 2020–2024. The current download has 3,589 block groups; 344 rows lack a median home-value estimate. Rows missing median household income or median age are excluded. Each row represents an area, not an individual or household, and these data do not measure insurance coverage or buying behavior. The project files omit ACS margins of error.
 
 ## Project files
 
-- `index.qmd`: home page and income/home-value comparison.
-- `story.qmd`: county income distributions and project overview.
-- `geography.qmd`: interactive map of income, age, and home value.
-- `demographics.qmd`: age/income scatterplot and county summaries.
-- `explore.qmd`: linked client-side filters, plot, and data table.
+- `index.qmd`: home page with computed dataset metrics and an interactive income/home-value comparison.
+- `demographics.qmd`: age distributions, age/income comparison, and county housing summaries (Meet the Market).
+- `geography.qmd`: interactive map of income, age, and home value (Location Matters).
+- `story.qmd`: county income distributions and interactive economic comparisons (Follow the Money).
+- `explore.qmd`: linked client-side filters, plot, and data table (Market Intelligence).
 - `about.qmd`: author and source information.
 - `presentation-notes.md`: presentation aid kept out of the website; Quarto renders only `*.qmd` files. It remains part of the source repository unless you choose not to stage it.
 - `data/south-florida-block-groups.csv`: ACS estimates.
@@ -50,7 +50,7 @@ Run R commands in the R console and shell commands in the VS Code Terminal.
    quarto render
    ```
 
-   The site is built under `_site/`. Map tiles use CartoDB Positron; its tiles require an internet connection in the browser.
+   The site is built under `_site/`. Map tiles use CartoDB Dark Matter and require an internet connection in the browser.
 
 ## Commit and publish
 

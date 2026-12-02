@@ -1,12 +1,15 @@
 ---
-title: "Neighborhoods in Focus"
-subtitle: "Income, age, and housing estimates across South Florida block groups"
+title: "South Florida, in sharper focus."
+subtitle: "Neighborhood-scale intelligence on income, age, and housing—context for better insurance-market questions."
+page-layout: full
 ---
 
-This project asks how community-level income, age, and housing estimates vary across Miami-Dade, Broward, and Palm Beach counties. Its purpose is to build context for questions about insurance markets, not to predict who has or will purchase insurance.
+::: {.hero-context}
+<span class="eyebrow">REGIONAL MARKET BRIEF &nbsp;·&nbsp; 2020–2024 ACS</span>
 
-::: {.insight-callout}
-**A useful starting point:** income and home value are positively associated across block groups, but the relationship does not establish cause, affordability, insurance coverage, or demand. Explore the county summaries, map, and filters before drawing conclusions.
+The shape of a market is written in its neighborhoods. Explore what public Census estimates reveal—and what they cannot tell us—across three South Florida counties.
+
+[Explore the data →](explore.qmd){.hero-cta}
 :::
 
 ```{r}
@@ -17,9 +20,9 @@ library(tidyverse)
 library(plotly)
 
 county_colors <- c(
-  "Miami-Dade" = "#176c66",
-  "Broward" = "#d36b4c",
-  "Palm Beach" = "#d49c34"
+  "Miami-Dade" = "#10B981",
+  "Broward" = "#F5B942",
+  "Palm Beach" = "#60A5FA"
 )
 
 acs_data <- read_csv(
@@ -37,40 +40,45 @@ income_home_correlation <- cor(
 )
 ```
 
-## Start with the neighborhood-level picture
-
-The 2024 American Community Survey (ACS) five-year estimates cover 2020–2024. Each row represents a Census block group, not an individual household. The county medians below give a quick orientation; the pages linked in the navigation show how much variation those summaries hide.
-
 ::: {.kpi-grid}
 ::: {.kpi}
 **Block groups**
 
-`r scales::comma(nrow(acs_data))`
+<span class="count-up">`r scales::comma(nrow(acs_data))`</span>
 :::
 
 ::: {.kpi}
 **Counties**
 
-`r dplyr::n_distinct(acs_data$county)`
+<span class="count-up">`r dplyr::n_distinct(acs_data$county)`</span>
 :::
 
 ::: {.kpi}
 **Median block-group income**
 
-`r scales::dollar(median(acs_data$median_household_income))`
+<span class="count-up">`r scales::dollar(median(acs_data$median_household_income))`</span>
 :::
 
 ::: {.kpi}
 **Median home value**
 
-`r scales::dollar(median(acs_data$median_home_value, na.rm = TRUE))`
+<span class="count-up">`r scales::dollar(median(acs_data$median_home_value, na.rm = TRUE))`</span>
 :::
 :::
 
-## How do income and home value move together?
+## Read the signal, not just the headline
 
-Among the `r scales::comma(nrow(complete_housing))` block groups with both estimates, the correlation is **`r round(income_home_correlation, 2)`**. That is a positive association in these area-level estimates, not evidence that income causes home values or that either predicts insurance behavior. Hover over points to inspect estimates and county.
+Every estimate here describes a **Census block group**, not a person, household, property, or insurance customer. These patterns offer useful market context, but they do not measure insurance coverage, premiums, risk, or demand.
 
+::: {.insight-callout}
+**A first signal:** Among the `r scales::comma(nrow(complete_housing))` areas with both estimates, income and home value move together (correlation **`r round(income_home_correlation, 2)`**). That association is descriptive—not proof of cause, affordability, or insurance behavior.
+:::
+
+## One region, many neighborhood markets
+
+The scatterplot compares each block group's median household income with its median home value. Hover over a point for its county and estimates; zoom in to explore the distribution rather than relying on a single regional average.
+
+::: {.viz-panel}
 ```{r}
 #| label: income-home-value-scatterplot
 #| fig-height: 7
@@ -91,22 +99,125 @@ plot_ly(
     "Median household income: $%{x:,.0f}<br>",
     "Median home value: $%{y:,.0f}<extra></extra>"
   ),
-  marker = list(size = 7, opacity = 0.62)
+  marker = list(size = 7, opacity = 0.68)
 ) |>
   layout(
-    title = list(text = "Higher-income block groups tend to have higher home values"),
     xaxis = list(
       title = "Median household income (USD)",
       tickprefix = "$",
-      separatethousands = TRUE
+      separatethousands = TRUE,
+      gridcolor = "#334155",
+      zerolinecolor = "#475569"
     ),
     yaxis = list(
       title = "Median home value (USD)",
       tickprefix = "$",
-      separatethousands = TRUE
+      separatethousands = TRUE,
+      gridcolor = "#334155",
+      zerolinecolor = "#475569"
     ),
-    legend = list(title = list(text = "County"), orientation = "h")
-  )
+    font = list(family = "Inter, sans-serif", color = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    legend = list(
+      title = list(text = "County"),
+      orientation = "h",
+      font = list(color = "#CBD5E1")
+    ),
+    hoverlabel = list(bgcolor = "#1E293B", font = list(color = "#F8FAFC"))
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
 ```
+:::
 
-Median home value is unavailable for 344 block groups, so those rows are not shown in this comparison. Continue to the [Overview](story.qmd) for county distributions, or open the [Interactive Explorer](explore.qmd) to filter block groups and inspect the estimates yourself.
+Continue the story: compare age and housing in [Meet the Market](demographics.qmd), explore neighborhood patterns in [Location Matters](geography.qmd), or inspect the underlying estimates in [Market Intelligence](explore.qmd).
+
+## Explore the intelligence
+
+::: {.journey-grid}
+::: {.journey-card}
+<span class="card-index">01 &nbsp; / &nbsp; PEOPLE</span>
+
+### Meet the Market
+
+See how age, income, and renter-occupied housing vary between and within counties.
+
+[Explore demographics →](demographics.qmd)
+:::
+
+::: {.journey-card}
+<span class="card-index">02 &nbsp; / &nbsp; PLACE</span>
+
+### Location Matters
+
+Move from county summaries to the Census block groups that make up the region.
+
+[Open the map →](geography.qmd)
+:::
+
+::: {.journey-card}
+<span class="card-index">03 &nbsp; / &nbsp; ECONOMY</span>
+
+### Follow the Money
+
+Compare neighborhood income distributions and the housing context around them.
+
+[Read the analysis →](story.qmd)
+:::
+
+::: {.journey-card}
+<span class="card-index">04 &nbsp; / &nbsp; DISCOVERY</span>
+
+### Market Intelligence
+
+Filter counties and estimates, then inspect the block groups behind the patterns.
+
+[Open the explorer →](explore.qmd)
+:::
+:::
+
+```{=html}
+<script>
+(() => {
+  const counters = document.querySelectorAll(".count-up");
+  if (
+    !("IntersectionObserver" in window) ||
+    counters.length === 0 ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) return;
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      currentObserver.unobserve(entry.target);
+
+      const element = entry.target;
+      const original = element.textContent.trim();
+      const numberText = original.replace(/[^\d.]/g, "");
+      const target = Number(numberText);
+      if (!Number.isFinite(target)) return;
+
+      const prefix = original.match(/^[^\d]*/)[0];
+      const suffix = original.match(/[^\d.]*$/)[0];
+      const precision = target % 1 === 0 ? 0 : 1;
+      const formatter = new Intl.NumberFormat(undefined, {
+        maximumFractionDigits: precision
+      });
+      const start = performance.now();
+      const duration = 950;
+
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        element.textContent = prefix + formatter.format(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.35 });
+
+  counters.forEach((counter) => observer.observe(counter));
+})();
+</script>
+```

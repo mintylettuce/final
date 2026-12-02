@@ -1,9 +1,9 @@
 ---
-title: "Geographic Analysis"
-subtitle: "Where do community estimates differ within South Florida?"
+title: "Location Matters"
+subtitle: "A neighborhood-by-neighborhood map of South Florida's Census estimates."
 ---
 
-This map compares estimates at the Census block-group scale. Select a measure in the layer control, then hover or click an area for its name and estimate. The map shows neighborhood-level patterns rather than boundaries of insurance markets or individual risk.
+This map compares estimates at the Census block-group scale. Choose a measure from the layer control, then hover or click an area for its name and estimate. The map shows patterns in places—not boundaries of insurance markets or individual risk.
 
 ```{r}
 #| label: load-map-data
@@ -24,24 +24,35 @@ map_data <- st_read("data/south-florida-block-groups.geojson", quiet = TRUE) |>
   left_join(acs_data, by = c("GEOID" = "geoid")) |>
   filter(!is.na(median_household_income))
 
+county_summary <- acs_data |>
+  group_by(county) |>
+  summarise(
+    block_groups = n(),
+    median_income = median(median_household_income),
+    median_age = median(median_age),
+    .groups = "drop"
+  )
+
 income_palette <- colorNumeric(
-  palette = c("#f0c45b", "#d36b4c", "#176c66"),
+  palette = c("#F5B942", "#10B981", "#047857"),
   domain = map_data$median_household_income
 )
 age_palette <- colorNumeric(
-  palette = c("#e8c987", "#bf7653", "#67485f"),
+  palette = c("#60A5FA", "#818CF8", "#C084FC"),
   domain = map_data$median_age
 )
 home_palette <- colorNumeric(
-  palette = c("#d8e1c9", "#6e9c79", "#185a5a"),
+  palette = c("#FDE68A", "#34D399", "#047857"),
   domain = map_data$median_home_value,
-  na.color = "#c7ceca"
+  na.color = "#475569"
 )
 ```
 
-## Compare neighborhood estimates
+The county medians point to different neighborhood profiles: median block-group income is highest in **`r county_summary$county[which.max(county_summary$median_income)]`** (**`r scales::dollar(max(county_summary$median_income))`**), while median age is highest in **`r county_summary$county[which.max(county_summary$median_age)]`** (**`r scales::number(max(county_summary$median_age), accuracy = 0.1)` years**). The map makes the variation within each county visible.
 
-The map uses income, median age, and median home value as separate layers. Gray areas have no home-value estimate. Census block groups are small statistical areas, so their outlines are useful for comparing places but are not property-level boundaries.
+## Explore the neighborhood layers
+
+Use the layer selector to switch between income, median age, and home value. Hover for a quick read; click a block group to keep its details open. Gray areas have no home-value estimate. Census block groups are statistical areas, not property-level boundaries.
 
 ```{r}
 #| label: south-florida-block-group-map
@@ -49,47 +60,47 @@ The map uses income, median age, and median home value as separate layers. Gray 
 
 leaflet(
   data = map_data,
-  options = leafletOptions(preferCanvas = TRUE)
+  options = leafletOptions(preferCanvas = TRUE, zoomControl = TRUE)
 ) |>
-  addProviderTiles(providers$CartoDB.PositronNoLabels) |>
+  addProviderTiles(providers$CartoDB.DarkMatterNoLabels) |>
   addPolygons(
     group = "Median household income",
     fillColor = ~income_palette(median_household_income),
-    fillOpacity = 0.78,
-    color = "#ffffff",
-    weight = 0.45,
+    fillOpacity = 0.82,
+    color = "#0B1120",
+    weight = 0.55,
     label = ~paste0(block_group, " | ", county, " County | Income: ", scales::dollar(median_household_income)),
     popup = ~paste0(
       "<strong>", block_group, "</strong><br>", county, " County<br>",
       "Median household income: ", scales::dollar(median_household_income)
     ),
-    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+    highlightOptions = highlightOptions(weight = 1.8, color = "#F5B942", fillOpacity = 0.95, bringToFront = TRUE)
   ) |>
   addPolygons(
     group = "Median age",
     fillColor = ~age_palette(median_age),
-    fillOpacity = 0.78,
-    color = "#ffffff",
-    weight = 0.45,
+    fillOpacity = 0.82,
+    color = "#0B1120",
+    weight = 0.55,
     label = ~paste0(block_group, " | ", county, " County | Median age: ", round(median_age, 1), " years"),
     popup = ~paste0(
       "<strong>", block_group, "</strong><br>", county, " County<br>",
       "Median age: ", round(median_age, 1), " years"
     ),
-    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+    highlightOptions = highlightOptions(weight = 1.8, color = "#F5B942", fillOpacity = 0.95, bringToFront = TRUE)
   ) |>
   addPolygons(
     group = "Median home value",
     fillColor = ~home_palette(median_home_value),
-    fillOpacity = 0.78,
-    color = "#ffffff",
-    weight = 0.45,
+    fillOpacity = 0.82,
+    color = "#0B1120",
+    weight = 0.55,
     label = ~paste0(block_group, " | ", county, " County | Home value: ", scales::dollar(median_home_value)),
     popup = ~paste0(
       "<strong>", block_group, "</strong><br>", county, " County<br>",
       "Median home value: ", ifelse(is.na(median_home_value), "Not available", scales::dollar(median_home_value))
     ),
-    highlightOptions = highlightOptions(weight = 1.5, color = "#203735", bringToFront = TRUE)
+    highlightOptions = highlightOptions(weight = 1.8, color = "#F5B942", fillOpacity = 0.95, bringToFront = TRUE)
   ) |>
   addLayersControl(
     baseGroups = c("Median household income", "Median age", "Median home value"),
@@ -121,4 +132,4 @@ leaflet(
   )
 ```
 
-The GeoJSON boundaries are generalized 2024 Census TIGER/Line block groups joined locally to the ACS data by GEOID. The map tiles come from CartoDB Positron; the estimates and boundary shapes are bundled with the site, so the interactive map does not require an R server or Census API key at viewing time.
+The GeoJSON boundaries are generalized 2024 Census TIGER/Line block groups joined locally to ACS estimates by GEOID. The map tiles use CartoDB Dark Matter; the estimates and boundary shapes are bundled with the site, so the map does not need an R server or Census API key at viewing time.

@@ -1,6 +1,6 @@
 ---
-title: "Demographic Analysis"
-subtitle: "How do age and housing context vary with neighborhood income?"
+title: "Meet the Market"
+subtitle: "People and housing, seen through the neighborhood estimates."
 ---
 
 ```{r}
@@ -12,9 +12,9 @@ library(plotly)
 library(DT)
 
 county_colors <- c(
-  "Miami-Dade" = "#176c66",
-  "Broward" = "#d36b4c",
-  "Palm Beach" = "#d49c34"
+  "Miami-Dade" = "#10B981",
+  "Broward" = "#F5B942",
+  "Palm Beach" = "#60A5FA"
 )
 
 acs_data <- read_csv(
@@ -35,12 +35,66 @@ demographic_summary <- acs_data |>
   )
 ```
 
-## Research question: do older block groups also have higher incomes?
+The region's median block-group age is **`r scales::number(median(acs_data$median_age), accuracy = 0.1)` years**. County medians range from **`r scales::number(min(demographic_summary$median_age), accuracy = 0.1)`** to **`r scales::number(max(demographic_summary$median_age), accuracy = 0.1)` years**—a useful reminder that one regional profile can hide distinct local populations.
+
+## Start with age
+
+The distributions overlap, but their shapes differ. Each bar shows the share of block groups in an age interval, not the share of people; use the legend to compare counties and hover for interval details.
+
+::: {.viz-panel}
+```{r}
+#| label: county-age-distributions
+#| fig-height: 6
+
+plot_ly(
+  data = acs_data,
+  x = ~median_age,
+  color = ~county,
+  colors = unname(county_colors),
+  type = "histogram",
+  histnorm = "probability",
+  nbinsx = 24,
+  opacity = 0.62,
+  hovertemplate = paste0(
+    "Median age interval: %{x:.0f} years<br>",
+    "Share of county block groups: %{y:.1%}<extra></extra>"
+  )
+) |>
+  layout(
+    barmode = "overlay",
+    xaxis = list(
+      title = "Block-group median age (years)",
+      gridcolor = "#334155",
+      zerolinecolor = "#475569"
+    ),
+    yaxis = list(
+      title = "Share of block groups",
+      tickformat = ".0%",
+      gridcolor = "#334155",
+      zerolinecolor = "#475569"
+    ),
+    font = list(family = "Inter, sans-serif", color = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    legend = list(
+      title = list(text = "County"),
+      orientation = "h",
+      font = list(color = "#CBD5E1")
+    ),
+    hoverlabel = list(bgcolor = "#1E293B", font = list(color = "#F8FAFC")
+    )
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
+```
+:::
+
+## Does age move with income?
 
 The relationship is weak overall: the correlation between block-group median age and median household income is **`r round(cor(acs_data$median_age, acs_data$median_household_income), 2)`**. The interactive scatterplot shows why one number is not enough: points vary widely within each county, and the county colors overlap.
 
 Each marker is one block group. Use hover details to compare its county, median age, and median household income; zoom and pan to examine dense clusters. This relationship is descriptive and does not imply that age determines income.
 
+::: {.viz-panel}
 ```{r}
 #| label: age-income-scatterplot
 #| fig-height: 7
@@ -64,16 +118,26 @@ plot_ly(
   marker = list(size = 7, opacity = 0.58)
 ) |>
   layout(
-    title = list(text = "Median age and household income by block group"),
-    xaxis = list(title = "Median age (years)"),
+    xaxis = list(title = "Median age (years)", gridcolor = "#334155"),
     yaxis = list(
       title = "Median household income (USD)",
       tickprefix = "$",
-      separatethousands = TRUE
+      separatethousands = TRUE,
+      gridcolor = "#334155"
     ),
-    legend = list(title = list(text = "County"), orientation = "h")
-  )
+    font = list(family = "Inter, sans-serif", color = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    legend = list(
+      title = list(text = "County"),
+      orientation = "h",
+      font = list(color = "#CBD5E1")
+    ),
+    hoverlabel = list(bgcolor = "#1E293B", font = list(color = "#F8FAFC"))
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
 ```
+:::
 
 ## Housing context by county
 
@@ -93,8 +157,8 @@ demographic_summary |>
   ) |>
   datatable(
     rownames = FALSE,
-    options = list(dom = "t", pageLength = 3, ordering = TRUE)
+    options = list(dom = "t", pageLength = 3, ordering = TRUE, autoWidth = TRUE)
   )
 ```
 
-The ACS estimates are community summaries, not records about named people. See the [Interactive Explorer](explore.qmd) to select counties and income or age ranges, then compare the underlying block-group rows.
+The ACS estimates are community summaries, not records about named people. Continue to [Location Matters](geography.qmd) to see where these differences appear, or use [Market Intelligence](explore.qmd) to select counties and age or income ranges.

@@ -5,7 +5,7 @@ project:
     - "*.qmd"
 
 website:
-  title: "South Florida Insurance Market Analysis"
+  title: "COASTLINE | Market Intelligence"
   site-url: "https://mintylettuce.github.io/south-florida-insurance/"
   repo-url: "https://github.com/mintylettuce/south-florida-insurance"
   navbar:
@@ -13,14 +13,14 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: story.qmd
-        text: Overview
-      - href: geography.qmd
-        text: Geographic Analysis
       - href: demographics.qmd
-        text: Demographic Analysis
+        text: Meet the Market
+      - href: geography.qmd
+        text: Location Matters
+      - href: story.qmd
+        text: Follow the Money
       - href: explore.qmd
-        text: Interactive Explorer
+        text: Market Intelligence
       - href: about.qmd
         text: About
   page-footer:

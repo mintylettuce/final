@@ -1,6 +1,6 @@
 ---
-title: "Overview"
-subtitle: "What the county-level summaries show, and what they leave out"
+title: "Follow the Money"
+subtitle: "Income, housing values, and the economic differences within one region."
 ---
 
 ## Research question: how different are county income distributions?
@@ -13,11 +13,12 @@ The median block-group household income is highest in Palm Beach County, but a c
 
 library(tidyverse)
 library(ggplot2)
+library(plotly)
 
 county_colors <- c(
-  "Miami-Dade" = "#176c66",
-  "Broward" = "#d36b4c",
-  "Palm Beach" = "#d49c34"
+  "Miami-Dade" = "#10B981",
+  "Broward" = "#F5B942",
+  "Palm Beach" = "#60A5FA"
 )
 
 acs_data <- read_csv(
@@ -34,13 +35,70 @@ income_summary <- acs_data |>
     income_q3 = quantile(median_household_income, 0.75),
     block_groups = n(),
     median_age = median(median_age),
+    median_home_value = median(median_home_value, na.rm = TRUE),
+    renter_share = sum(renter_occupied_units, na.rm = TRUE) /
+      sum(households, na.rm = TRUE),
     .groups = "drop"
   )
 ```
 
 The median block-group income is `r scales::dollar(income_summary$median_income[income_summary$county == "Palm Beach"])` in Palm Beach, `r scales::dollar(income_summary$median_income[income_summary$county == "Broward"])` in Broward, and `r scales::dollar(income_summary$median_income[income_summary$county == "Miami-Dade"])` in Miami-Dade. The difference between the highest and lowest county medians is about `r scales::dollar(max(income_summary$median_income) - min(income_summary$median_income))`. These are medians across block groups, with each area counted once rather than weighted by its population.
 
-The middle half of block-group incomes also overlaps across counties. The density curves show the distribution's shape; dashed lines mark each county's median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.
+The middle half of block-group incomes also overlaps across counties. The comparison below pairs each county's median income with its median owner-occupied home value. The measures use different scales and are shown separately; neither is a direct measure of affordability.
+
+::: {.viz-panel}
+```{r}
+#| label: county-economic-comparison
+#| fig-height: 5.5
+
+income_chart <- plot_ly(
+  data = income_summary,
+  x = ~median_income,
+  y = ~county,
+  type = "bar",
+  orientation = "h",
+  marker = list(color = unname(county_colors)),
+  hovertemplate = "%{y}<br>Median household income: $%{x:,.0f}<extra></extra>"
+) |>
+  layout(
+    xaxis = list(title = "Median household income (USD)", tickprefix = "$"),
+    yaxis = list(title = "")
+  )
+
+home_value_chart <- plot_ly(
+  data = income_summary,
+  x = ~median_home_value,
+  y = ~county,
+  type = "bar",
+  orientation = "h",
+  marker = list(color = unname(county_colors)),
+  hovertemplate = "%{y}<br>Median home value: $%{x:,.0f}<extra></extra>"
+) |>
+  layout(
+    xaxis = list(title = "Median home value (USD)", tickprefix = "$"),
+    yaxis = list(title = "")
+  )
+
+subplot(income_chart, home_value_chart, nrows = 1, titleX = TRUE) |>
+  layout(
+    font = list(family = "Inter, sans-serif", color = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    showlegend = FALSE,
+    margin = list(b = 90, t = 25),
+    xaxis = list(gridcolor = "#334155"),
+    xaxis2 = list(gridcolor = "#334155"),
+    yaxis = list(gridcolor = "#334155"),
+    yaxis2 = list(gridcolor = "#334155"),
+    hoverlabel = list(bgcolor = "#1E293B", font = list(color = "#F8FAFC"))
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
+```
+:::
+
+The renter-unit-to-household ratio is **`r scales::percent(income_summary$renter_share[income_summary$county == "Miami-Dade"], accuracy = 0.1)`** in Miami-Dade, **`r scales::percent(income_summary$renter_share[income_summary$county == "Broward"], accuracy = 0.1)`** in Broward, and **`r scales::percent(income_summary$renter_share[income_summary$county == "Palm Beach"], accuracy = 0.1)`** in Palm Beach. This county-level ratio summarizes housing tenure; it is not a neighborhood median or a measure of insurance demand.
+
+The middle half of block-group incomes overlaps across counties. The density curves show the distribution's shape; dashed lines mark each county's median. A wide curve indicates substantial neighborhood variation, not a range that applies to each resident.
 
 ```{r}
 #| label: county-income-distributions
@@ -60,7 +118,7 @@ ggplot(
   geom_vline(
     data = income_summary,
     aes(xintercept = median_income),
-    color = "#333333",
+    color = "#CBD5E1",
     linetype = "dashed",
     linewidth = 0.7,
     inherit.aes = FALSE
@@ -78,14 +136,25 @@ ggplot(
     y = "Relative density",
     caption = "Source: U.S. Census Bureau, 2020–2024 ACS 5-year estimates."
   ) +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = 12, base_family = "Inter") +
   theme(
     legend.position = "none",
-    panel.grid.minor = element_blank()
+    panel.grid.minor = element_blank(),
+    plot.background = element_rect(fill = "#0B1120", color = NA),
+    panel.background = element_rect(fill = "#0B1120", color = NA),
+    panel.grid.major = element_line(color = "#334155"),
+    text = element_text(color = "#E2E8F0"),
+    axis.text = element_text(color = "#CBD5E1"),
+    axis.title = element_text(color = "#CBD5E1"),
+    plot.title = element_text(color = "#F8FAFC", face = "bold"),
+    plot.subtitle = element_text(color = "#94A3B8"),
+    plot.caption = element_text(color = "#94A3B8"),
+    strip.background = element_rect(fill = "#1E293B", color = NA),
+    strip.text = element_text(color = "#F8FAFC", face = "bold")
   )
 ```
 
-The source is a pooled **2020–2024 ACS five-year estimate**, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. The [Geographic Analysis](geography.qmd) adds neighborhood location, and the [Demographic Analysis](demographics.qmd) compares age and renter-occupied housing with income.
+The source is a pooled **2020–2024 ACS five-year estimate**, not five annual measurements. It supports a cross-sectional comparison of places, but it cannot show whether incomes rose or fell over time. [Location Matters](geography.qmd) adds neighborhood location, and [Meet the Market](demographics.qmd) compares age and renter-occupied housing with income.
 
 Income, age, population, household count, renter-occupied units, and home value provide context for further insurance-market research. They do **not** show who has insurance, what coverage people prefer, or whether anyone will buy a policy. Those questions require insurance-specific data and information about risk, prices, eligibility, preferences, and existing coverage.
 

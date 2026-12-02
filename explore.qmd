@@ -1,9 +1,9 @@
 ---
-title: "Interactive Explorer"
-subtitle: "Filter, compare, and inspect neighborhood estimates"
+title: "Market Intelligence"
+subtitle: "Build your own county comparison from the block-group estimates."
 ---
 
-Choose counties and ranges to narrow the block groups shown in both the scatterplot and table. The filters run in your browser; no separate server is needed. The chart compares income with home value, so block groups without a home-value estimate appear in the table but not as chart points.
+Select counties and ranges to narrow the block groups shown in both the scatterplot and table. These browser-based filters update together; no separate server is needed. Areas without a home-value estimate remain in the table but cannot appear in the chart.
 
 ```{r}
 #| label: load-explorer-data
@@ -15,9 +15,9 @@ library(crosstalk)
 library(DT)
 
 county_colors <- c(
-  "Miami-Dade" = "#176c66",
-  "Broward" = "#d36b4c",
-  "Palm Beach" = "#d49c34"
+  "Miami-Dade" = "#10B981",
+  "Broward" = "#F5B942",
+  "Palm Beach" = "#60A5FA"
 )
 
 explorer_data <- read_csv(
@@ -44,10 +44,11 @@ shared_data <- SharedData$new(
 )
 ```
 
-## Research question: which areas combine higher income and home value?
+## Find the pattern that interests you
 
 There are **`r scales::comma(nrow(explorer_data))` block groups** in the starting dataset. Select more than one county if you want to compare areas, then adjust the income and age ranges; use the table's column filters for any variable not shown as a slider.
 
+::: {.viz-panel}
 ```{r}
 #| label: linked-filters-chart-table
 
@@ -99,19 +100,29 @@ bscols(
     marker = list(size = 7, opacity = 0.58)
   ) |>
     layout(
-      title = list(text = "Income and home value by block group"),
       xaxis = list(
         title = "Median household income (USD)",
         tickprefix = "$",
-        separatethousands = TRUE
+        separatethousands = TRUE,
+        gridcolor = "#334155"
       ),
       yaxis = list(
         title = "Median home value (USD)",
         tickprefix = "$",
-        separatethousands = TRUE
+        separatethousands = TRUE,
+        gridcolor = "#334155"
       ),
-      legend = list(title = list(text = "County"), orientation = "h")
-    ),
+      font = list(family = "Inter, sans-serif", color = "#E2E8F0"),
+      paper_bgcolor = "rgba(0,0,0,0)",
+      plot_bgcolor = "rgba(0,0,0,0)",
+      legend = list(
+        title = list(text = "County"),
+        orientation = "h",
+        font = list(color = "#CBD5E1")
+      ),
+      hoverlabel = list(bgcolor = "#1E293B", font = list(color = "#F8FAFC"))
+    ) |>
+    config(displayModeBar = FALSE, responsive = TRUE),
   datatable(
     shared_data,
     rownames = FALSE,
@@ -120,5 +131,6 @@ bscols(
   )
 )
 ```
+:::
 
-Each map area or row is an aggregate Census estimate. A missing home-value estimate remains blank in the table and is excluded from the scatterplot. Use the [Geographic Analysis](geography.qmd) to compare where block groups are located.
+Each point or row is an aggregate Census estimate. A missing home-value estimate remains blank in the table and is excluded from the scatterplot. Use [Location Matters](geography.qmd) to compare where block groups are located.
